@@ -2,7 +2,7 @@
   <img src="assets/t-rexbytes.gif" alt="T-RexBytes" width="100%" />
 </div>
 
-<table width="100%">
+<table width="100%" align="center">
   <!-- Row 1: Visual Identity & Code Profile -->
   <tr valign="middle">
     <td width="42%" align="center" valign="middle">
