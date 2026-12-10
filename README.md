@@ -1,14 +1,13 @@
 <div align="center">
-  <img src="gifs/t-rexbytes.gif" alt="T-RexBytes" width="100%" />
+  <img src="assets/t-rexbytes.gif" alt="T-RexBytes" width="100%" />
 </div>
 
 <table width="100%">
   <!-- Row 1: Visual Identity & Code Profile -->
   <tr valign="middle">
     <td width="42%" align="center" valign="middle">
-      <a href="https://tenor.com/view/lain-experiments-gif-202687086491934216">
-        <img src="assets/lain-experiments.webp" alt="Lain Serial Experiments Lain GIF" width="100%" />
-      </a>
+      <!-- profile-gif-slot: pending -->
+      <img src="gifs/currents-cover_preview.gif" alt="Currents Cover Preview" width="292" />
     </td>
     <td width="58%" valign="middle">
 

@@ -12,21 +12,29 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: profile-update-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   update-readme:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Fetch and Update Stats
+      - name: Update profile GIF and stats
         run: |
           sleep 27
+          python .github/scripts/rotate_gif.py
           python .github/scripts/update_stats.py
 
       - name: Commit and push if changed
@@ -35,8 +43,9 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add assets/stats.svg README.md
           if git diff --staged --quiet; then
-            echo "No stats changed."
+            echo "No profile changes."
           else
-            git commit -m "Auto-update GitHub stats [skip ci]"
+            git commit -m "Auto-update GitHub profile [skip ci]"
+            git pull --rebase origin main
             git push
           fi
