@@ -6,8 +6,8 @@
   <!-- Row 1: Visual Identity & Code Profile -->
   <tr valign="middle">
     <td width="42%" align="center" valign="middle">
-      <!-- profile-gif-slot: pending -->
-      <img src="gifs/currents-cover_preview.gif" alt="Currents Cover Preview" width="292" />
+      <!-- profile-gif-slot: 2026-12-11T00:24+05:30 -->
+      <img src="gifs/christmas-cat_ascii.gif" alt="Christmas Cat Ascii" width="292" />
     </td>
     <td width="58%" valign="middle">
 
