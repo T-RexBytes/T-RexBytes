@@ -9,8 +9,11 @@ from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 KOLKATA = ZoneInfo("Asia/Kolkata")
+FALLBACK_SRC = "assets/lain-experiments.webp"
+FALLBACK_ALT = "Lain from Serial Experiments Lain"
 GIF_BLOCK = re.compile(
-    r"^(?P<indent>[ \t]*)<!-- profile-gif-slot: (?P<slot>\S+) -->\n"
+    r"^(?P<indent>[ \t]*)<!-- profile-gif-slot: (?P<slot>[^\s;]+)"
+    r"(?:; seen=(?P<seen>\S*))? -->\n"
     r'(?P=indent)<img src="(?P<src>[^"]+)" alt="[^"]*"(?P<layout>[^>\n]*>)$',
     re.MULTILINE,
 )
@@ -42,21 +45,35 @@ def rotate_gif(repo_root, now):
         for gif in (repo_root / "gifs").glob("*")
         if gif.is_file() and gif.suffix.lower() == ".gif"
     }
-    if not candidates:
-        candidates["assets/lain-experiments.webp"] = "Lain from Serial Experiments Lain"
+    current = block["src"]
+    history = block["seen"]
+    if history is None:
+        # README versions without a history marker only record the current GIF.
+        history = current if current.startswith("gifs/") else ""
+    shown_today = history.split(",") if history and block["slot"][:10] == slot[:10] else []
 
-    other_images = [src for src in candidates if src != block["src"]]
-    src = random.choice(other_images or list(candidates))
-    alt = escape(candidates[src], quote=True)
+    unseen = [src for src in candidates if src not in shown_today]
+    if unseen:
+        alternatives = [src for src in unseen if src != current]
+        src = random.choice(alternatives or unseen)
+        shown_today.append(src)
+    elif current in candidates:
+        src = current
+    else:
+        src = FALLBACK_SRC
+
+    alt = escape(candidates.get(src, FALLBACK_ALT), quote=True)
     indent = block["indent"]
+    history = ",".join(shown_today)
     replacement = (
-        f"{indent}<!-- profile-gif-slot: {slot} -->\n"
+        f"{indent}<!-- profile-gif-slot: {slot}; seen={history} -->\n"
         f'{indent}<img src="{src}" alt="{alt}"{block["layout"]}'
     )
     readme_path.write_text(
         readme[:block.start()] + replacement + readme[block.end():], encoding="utf-8"
     )
-    print(f"Selected {src} for {slot}.")
+    action = "Kept" if src == current else "Selected"
+    print(f"{action} {src} for {slot}.")
 
 
 if __name__ == "__main__":
