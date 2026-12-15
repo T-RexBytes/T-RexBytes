@@ -20,12 +20,13 @@ GIF_BLOCK = re.compile(
 
 
 def rotation_slot(now):
-    # The hourly workflow is scheduled at :24 IST. Each image gets six hours.
-    local_time = now.astimezone(KOLKATA) - timedelta(minutes=24)
+    # Each image gets twelve hours, starting 12:17:24 AM and 12:17:24 PM (IST).
+    offset = timedelta(minutes=17, seconds=24)
+    local_time = now.astimezone(KOLKATA) - offset
     slot_start = local_time.replace(
-        hour=local_time.hour // 6 * 6, minute=24, second=0, microsecond=0
-    )
-    return slot_start.isoformat(timespec="minutes")
+        hour=local_time.hour // 12 * 12, minute=0, second=0, microsecond=0
+    ) + offset
+    return slot_start.isoformat(timespec="seconds")
 
 
 def rotate_gif(repo_root, now):
