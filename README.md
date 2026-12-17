@@ -6,8 +6,8 @@
   <!-- Row 1: Visual Identity & Code Profile -->
   <tr valign="middle">
     <td width="42%" align="center" valign="middle">
-      <!-- profile-gif-slot: 2026-12-17T12:17:24+05:30; seen=gifs/christmas-bear_ascii.gif,gifs/christmas-tree_ascii-deluxe.gif -->
-      <img src="gifs/christmas-tree_ascii-deluxe.gif" alt="Christmas Tree Ascii Deluxe" width="292" />
+      <!-- profile-gif-slot: 2026-12-18T00:17:24+05:30; seen=gifs/christmas-cat_ascii.gif -->
+      <img src="gifs/christmas-cat_ascii.gif" alt="Christmas Cat Ascii" width="292" />
     </td>
     <td width="58%" valign="middle">
 
