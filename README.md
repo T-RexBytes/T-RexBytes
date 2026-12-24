@@ -6,8 +6,8 @@
   <!-- Row 1: Visual Identity & Code Profile -->
   <tr valign="middle">
     <td width="42%" align="center" valign="middle">
-      <!-- profile-gif-slot: 2026-12-24T00:17:24+05:30; seen=gifs/currents-cover_preview.gif -->
-      <img src="gifs/currents-cover_preview.gif" alt="Currents Cover Preview" width="292" />
+      <!-- profile-gif-slot: 2026-12-24T12:17:24+05:30; seen=gifs/currents-cover_preview.gif,gifs/snowman-winter-postcard.gif -->
+      <img src="gifs/snowman-winter-postcard.gif" alt="Snowman Winter Postcard" width="292" />
     </td>
     <td width="58%" valign="middle">
 
